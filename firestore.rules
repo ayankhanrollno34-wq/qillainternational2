@@ -1,0 +1,41 @@
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: inquiries
+// Document ID: auto-generated
+// Fields:
+//   - name: string (required) - The name of the client.
+//   - email: string (required, email format) - The email address of the client.
+//   - phone: string (required) - The phone number of the client.
+//   - country: string (optional) - The country of the client.
+//   - requirements: string (required) - The specific requirements or message from the client.
+//   - createdAt: timestamp (required) - The timestamp when the inquiry was submitted.
+//
+// ===============================================================
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && 
+        (request.auth.token.email == "ayankhan16990@gmail.com" || 
+         request.auth.token.email == "qillainternational@gmail.com" ||
+         request.auth.token.email == "ayankhanroll.no34@gmail.com"); // Additional admin email
+    }
+
+    match /inquiries/{inquiryId} {
+      allow create: if true; 
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /users/{userId} {
+      allow read: if isAuthenticated() && (request.auth.uid == userId || isAdmin());
+      allow write: if isAuthenticated() && request.auth.uid == userId;
+    }
+  }
+}

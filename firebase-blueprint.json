@@ -1,0 +1,44 @@
+{
+  "entities": {
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "A quote request from a potential client.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the client."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "The email address of the client."
+        },
+        "phone": {
+          "type": "string",
+          "description": "The phone number of the client."
+        },
+        "country": {
+          "type": "string",
+          "description": "The country of the client."
+        },
+        "requirements": {
+          "type": "string",
+          "description": "The specific requirements or message from the client."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp when the inquiry was submitted."
+        }
+      },
+      "required": ["name", "email", "phone", "requirements", "createdAt"]
+    }
+  },
+  "firestore": {
+    "inquiries/{inquiryId}": {
+      "schema": "Inquiry",
+      "description": "Collection of client inquiries."
+    }
+  }
+}
